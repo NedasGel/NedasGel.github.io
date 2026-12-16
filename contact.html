@@ -124,35 +124,65 @@
               <h3>Parašykite žinutę</h3>
               <p>Užpildykite žemiau esančią formą ir susisiekite tiesiogiai.</p>
 
-              <form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
-                <div class="row gy-4">
+              <form id="contactForm" class="custom-contact-form" novalidate>
+  <div class="row gy-3">
+    <div class="col-md-6">
+      <label for="vardas" class="form-label">Vardas *</label>
+      <input type="text" id="vardas" name="vardas" class="form-control" placeholder="Vardenis" required>
+      <small class="error-msg"></small>
+    </div>
 
-                  <div class="col-md-6">
-                    <input type="text" name="name" class="form-control" placeholder="Jūsų vardas" required="">
-                  </div>
+    <div class="col-md-6">
+      <label for="pavarde" class="form-label">Pavardė *</label>
+      <input type="text" id="pavarde" name="pavarde" class="form-control" placeholder="Pavardenis" required>
+      <small class="error-msg"></small>
+    </div>
 
-                  <div class="col-md-6 ">
-                    <input type="email" class="form-control" name="email" placeholder="Jūsų el. paštas" required="">
-                  </div>
+    <div class="col-md-6">
+      <label for="elPastas" class="form-label">El. paštas *</label>
+      <input type="email" id="elPastas" name="elPastas" class="form-control" placeholder="vardenis@mail.lt" required>
+      <small class="error-msg"></small>
+    </div>
 
-                  <div class="col-12">
-                    <input type="text" class="form-control" name="subject" placeholder="Tema" required="">
-                  </div>
+    <div class="col-md-6">
+      <label for="telefonas" class="form-label">Telefono numeris *</label>
+      <input type="tel" id="telefonas" name="telefonas" class="form-control" placeholder="+370 6xx xxxxx" required>
+      <small class="error-msg"></small>
+    </div>
 
-                  <div class="col-12">
-                    <textarea class="form-control" name="message" rows="6" placeholder="Žinutė" required=""></textarea>
-                  </div>
+    <div class="col-12">
+      <label for="adresas" class="form-label">Adresas *</label>
+      <input type="text" id="adresas" name="adresas" class="form-control" placeholder="Gatvė, namo nr., miestas" required>
+      <small class="error-msg"></small>
+    </div>
 
-                  <div class="col-12 text-center">
-                    <div class="loading">Kraunasi...</div>
-                    <div class="error-message"></div>
-                    <div class="sent-message">Jūsų žinutė išsiųsta. Ačiū!</div>
+    <div class="col-md-4">
+      <label for="klausimas1" class="form-label">Dizaino vertinimas (1–10) *</label>
+      <input type="number" id="klausimas1" name="klausimas1" class="form-control" min="1" max="10" placeholder="1–10" required>
+      <small class="error-msg"></small>
+    </div>
 
-                    <button type="submit" class="btn">Siųsti žinutę</button>
-                  </div>
+    <div class="col-md-4">
+      <label for="klausimas2" class="form-label">Turinio aiškumas (1–10) *</label>
+      <input type="number" id="klausimas2" name="klausimas2" class="form-control" min="1" max="10" placeholder="1–10" required>
+      <small class="error-msg"></small>
+    </div>
 
-                </div>
-              </form>
+    <div class="col-md-4">
+      <label for="klausimas3" class="form-label">Bendras įspūdis (1–10) *</label>
+      <input type="number" id="klausimas3" name="klausimas3" class="form-control" min="1" max="10" placeholder="1–10" required>
+      <small class="error-msg"></small>
+    </div>
+
+    <div class="col-12 d-flex gap-3 mt-4">
+      <button type="submit" id="submitBtn" class="btn btn-primary" disabled>Siųsti</button>
+      <button type="button" id="resetBtn" class="btn btn-outline">Išvalyti</button>
+    </div>
+  </div>
+</form>
+
+<!-- Rezultatų išvedimas po forma -->
+<div id="formResult" class="form-result-box mt-4" style="display: none;"></div>
 
             </div>
           </div>
@@ -208,7 +238,7 @@
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
-
+  <script src="assets/js/custom.js"></script>
 </body>
 
 </html>
