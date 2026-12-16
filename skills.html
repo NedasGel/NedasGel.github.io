@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="lt">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Kompetencijos - Nedo Gelumbecko CV</title>
+
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+
+  <link href="assets/css/main.css" rel="stylesheet">
+  <link href="assets/css/custom.css?v=3" rel="stylesheet">
+</head>
+
+<body class="skills-page">
+
+  <header id="header" class="header d-flex align-items-center light-background sticky-top">
+    <div class="container position-relative d-flex align-items-center justify-content-between">
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="index.html">Pagrindinis</a></li>
+          <li><a href="about.html">Apie</a></li>
+          <li><a href="resume.html">Patirtis</a></li>
+          <li><a href="services.html">Paslaugos</a></li>
+          <li><a href="portfolio.html">Darbai</a></li>
+          <li><a href="skills.html" class="active">Kompetencijos</a></li>
+          <li><a href="contact.html">Kontaktai</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+      <div class="header-social-links">
+        <a href="#" class="twitter"><i class="bi bi-twitter-x"></i></a>
+        <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
+        <a href="#" class="linkedin"><i class="bi bi-linkedin"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <section id="competencies" class="section">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Kompetencijų pažanga</h2>
+      </div>
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <!-- Profilis, lygis, XP juosta ir statistika -->
+        <div class="row g-4 mb-5 align-items-stretch">
+          <div class="col-lg-5">
+            <div class="skill-panel h-100 d-flex align-items-center gap-4">
+              <div class="avatar-wrapper">
+                <img id="userAvatar" src="assets/img/avatar-lvl1.svg" alt="Vartotojo lygio ikonėlė" class="avatar-svg">
+              </div>
+              <div>
+                <span class="badge bg-info text-dark mb-2" id="levelBadge">1 lygis</span>
+                <h3 id="rankTitle" class="mb-1">Pradedantysis</h3>
+                <p class="mb-0">Sukaupta: <strong id="totalXp">0 XP</strong></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="skill-panel h-100 d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="fw-semibold">Progresas iki sekančio lygio</span>
+                  <span id="xpProgressText" class="text-info fw-semibold">0%</span>
+                </div>
+                <div class="xp-progress-track mb-4">
+                  <div id="xpProgressBar" class="xp-progress-fill" style="width: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="row text-center g-2">
+                <div class="col-4">
+                  <div class="stat-box">
+                    <span class="stat-label">Iš viso įgūdžių</span>
+                    <strong id="statTotal" class="stat-value">0</strong>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="stat-box">
+                    <span class="stat-label">Atlikta</span>
+                    <strong id="statCompleted" class="stat-value">0</strong>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="stat-box">
+                    <span class="stat-label">Progresas</span>
+                    <strong id="statPercent" class="stat-value">0%</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skill Kanban lenta (korteles sugeneruos JS) -->
+        <div class="row g-4 mb-5">
+          <div class="col-lg-4">
+            <div class="kanban-column">
+              <h4 class="kanban-title">Planuojama</h4>
+              <div id="col-planuojama" class="kanban-list"></div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="kanban-column">
+              <h4 class="kanban-title">Mokomasi</h4>
+              <div id="col-mokomasi" class="kanban-list"></div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="kanban-column">
+              <h4 class="kanban-title">Atlikta</h4>
+              <div id="col-atlikta" class="kanban-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pasiekimai (Papildoma užduotis) -->
+        <div class="skill-panel">
+          <h3 class="mb-4">Pasiekimai</h3>
+          <div class="row g-3">
+            <div class="col-md-4">
+              <div id="ach-explorer" class="achievement-card locked">
+                <div class="ach-icon"><i class="bi bi-compass"></i></div>
+                <div>
+                  <h5 class="mb-1">Įgūdžių atradėjas</h5>
+                  <p class="mb-1 small">Atlikite bent 1 įgūdį</p>
+                  <span class="ach-status">Neatrakintas</span>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div id="ach-master" class="achievement-card locked">
+                <div class="ach-icon"><i class="bi bi-award"></i></div>
+                <div>
+                  <h5 class="mb-1">Įgūdžių meistras</h5>
+                  <p class="mb-1 small">Atlikite bent 4 įgūdžius</p>
+                  <span class="ach-status">Neatrakintas</span>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div id="ach-expert" class="achievement-card locked">
+                <div class="ach-icon"><i class="bi bi-trophy"></i></div>
+                <div>
+                  <h5 class="mb-1">Įgūdžių ekspertas</h5>
+                  <p class="mb-1 small">Pasiekite 4 lygį (≥300 XP)</p>
+                  <span class="ach-status">Neatrakintas</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer" class="footer">
+    <div class="container">
+      <div class="copyright text-center">
+        <p>© <span>Copyright</span> <strong class="px-1 sitename">Nedas Gelumbeckas</strong> <span>All Rights Reserved</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/custom.js"></script>
+</body>
+
+</html>
